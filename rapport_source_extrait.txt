@@ -1,0 +1,992 @@
+
+
+===== PAGE 1 =====
+
+Universit´ e Cadi Ayyad
+Ecole Nationale des Sciences Appliqu´ ees de Safi
+D´ epartement Informatique, R´ eseaux et T´ el´ ecommunications (IRT)
+MEMOIRE DE MINI-PROJET ACADEMIQUE
+Fili` ere : G´ enie Informatique
+CONCEPTION ET DEVELOPPEMENT D’UNE
+MARKETPLACE EN LIGNE
+R´ ealis´ e Par
+Ettair Abdelilah
+Adadi Zakariae
+Amir Abdellah
+Encadr´ e ` a l’ENSAS par :
+Pr. AFKIR
+Soutenu le . . . ../05/2026 devant le jury compos´ e de :
+Pr. AFKIR Professeur ` a l’ENSA de Safi
+Pr. KHOUIA Professeur ` a l’ENSA de Safi
+Pr. SOUNNI Professeur ` a l’ENSA de Safi
+Ann´ ee universitaire : 2025/2026
+
+===== PAGE 2 =====
+
+ENSA Marketplace – Rapport Technique
+D´ edicace
+Ce travail est d´ edi´ e ` a nos familles, qui nous ont soutenus et encourag´ es tout au long de notre
+parcours acad´ emique, et qui ont constitu´ e un pilier essentiel dans notre r´ eussite. Leur patience,
+leurs sacrifices et leur confiance constante ont ´ et´ e une source de motivation permanente.
+Nous d´ edions ´ egalement ce projet ` a tous ceux qui ont contribu´ e, de pr` es ou de loin, ` a sa
+r´ ealisation, que ce soit par leurs conseils, leur accompagnement ou leur soutien moral.
+Enfin, nous adressons cette r´ ealisation aux membres du groupe ayant men´ e ce travail :
+Ettair Abdelilah
+Adadi Zakariae
+Amir Abdellah
+
+===== PAGE 3 =====
+
+ENSA Marketplace – Rapport Technique
+Remerciements
+Nous tenons ` a exprimer nos sinc` eres et profonds remerciements ` a notre encadrant p´ edagogique, le
+Pr. AFKIR, professeur ` a l’ENSA de Safi, pour son accompagnement constant, ses conseils avis´ es, sa
+rigueur scientifique et sa disponibilit´ e tout au long de la r´ ealisation de ce projet. Son encadrement
+a constitu´ e un ´ el´ ement d´ eterminant dans l’aboutissement de ce travail.
+Nous adressons ´ egalement nos vifs remerciements aux membres du jury, le Pr. KHOUIA et le
+Pr. SOUNNI, professeurs ` a l’ENSA de Safi, pour l’honneur qu’ils nous font en acceptant d’´ evaluer
+ce travail. Nous leur sommes reconnaissants pour l’attention qu’ils porteront ` a ce projet ainsi que
+pour leurs remarques et recommandations qui contribueront ` a son am´ elioration.
+Nous remercions par ailleurs l’ensemble du corps professoral de l’ ´Ecole Nationale des Sciences
+Appliqu´ ees de Safi pour la qualit´ e de la formation dispens´ ee, la richesse des enseignements, ainsi que
+l’encadrement acad´ emique et scientifique dont nous avons b´ en´ efici´ e tout au long de notre cursus.
+Enfin, nous exprimons notre gratitude ` a toutes les personnes ayant contribu´ e, de pr` es ou de loin,
+` a la r´ eussite de ce travail, que ce soit par leur soutien moral, leurs conseils ou leur aide technique.
+
+===== PAGE 4 =====
+
+ENSA Marketplace – Rapport Technique
+R´ esum´ e
+Dans un contexte marqu´ e par la digitalisation croissante des services et la n´ ecessit´ e d’optimiser les
+interactions au sein des communaut´ es universitaires, ce projet vise la conception et la r´ ealisation
+d’une application web de typeMarketPlacesp´ ecifiquement d´ edi´ ee aux ´ etudiants de l’ENSA Safi.
+L’objectif fondamental est de mettre en place une plateforme centralis´ ee, fiable et ergonomique,
+permettant de faciliter les ´ echanges de biens et de services dans un cadre s´ ecuris´ e et structur´ e. Cette
+solution ambitionne ´ egalement de favoriser l’entraide entre ´ etudiants et de renforcer la dynamique
+collaborative au sein de l’´ etablissement.
+Sur le plan technique, l’application s’appuie sur une architecture web client–serveur ´ eprouv´ ee,
+reposant sur l’utilisation conjointe de technologies robustes et compl´ ementaires, notamment PHP
+pour le traitement cˆ ot´ e serveur, MySQL pour la gestion des donn´ ees, ainsi que HTML, CSS,
+JavaScript et Bootstrap 5 pour la conception d’interfaces utilisateurs modernes et responsives.
+Cette combinaison technologique permet d’assurer ` a la fois la performance, la maintenabilit´ e du
+code, ainsi qu’une exp´ erience utilisateur fluide et intuitive sur diff´ erents supports.
+D’un point de vue fonctionnel, la plateforme int` egre un ensemble coh´ erent de modules essen-
+tiels, incluant un syst` eme d’authentification s´ ecuris´ e garantissant la protection des donn´ ees des
+utilisateurs, un espace de gestion des profils permettant la personnalisation des informations, un
+module de publication et de gestion des annonces facilitant l’ajout, la modification et la suppression
+d’offres, ainsi qu’un service de messagerie interne assurant une communication directe et efficace
+entre les utilisateurs. Par ailleurs, une attention particuli` ere a ´ et´ e port´ ee ` a l’ergonomie et ` a la
+simplicit´ e d’utilisation afin de garantir une adoption rapide de la plateforme par les ´ etudiants.
+
+===== PAGE 5 =====
+
+ENSA Marketplace – Rapport Technique
+Abstract
+Dans un contexte marqu´ e par la transformation num´ erique acc´ el´ er´ ee des services et par l’´ evolution
+des pratiques de communication au sein des ´ etablissements d’enseignement sup´ erieur, ce projet
+s’inscrit dans une dynamique visant ` a am´ eliorer les interactions entre les ´ etudiants ` a travers des
+solutions digitales innovantes. Il porte sur la conception et la mise en œuvre d’une application web
+de typeMarketPlace, d´ edi´ ee aux ´ etudiants de l’´Ecole Nationale des Sciences Appliqu´ ees de Safi.
+L’objectif principal de ce projet est de proposer une plateforme centralis´ ee, s´ ecuris´ ee, fiable et
+ergonomique, permettant de faciliter les ´ echanges de biens et de services entre les utilisateurs au
+sein d’un environnement universitaire structur´ e. Cette plateforme vise ´ egalement ` a favoriser la
+collaboration, l’entraide et l’optimisation des ressources disponibles entre ´ etudiants.
+Sur le plan technique, le syst` eme d´ evelopp´ e repose sur une architecture web client–serveur
+robuste et largement adopt´ ee dans le d´ eveloppement des applications modernes. Cette architecture
+s’appuie sur un ensemble de technologies compl´ ementaires, notamment PHP pour le traitement cˆ ot´ e
+serveur, MySQL pour la gestion et la persistance des donn´ ees, ainsi que HTML, CSS, JavaScript
+et Bootstrap 5 pour la conception d’interfaces utilisateur interactives, responsives et adapt´ ees aux
+diff´ erents supports.
+Sur le plan fonctionnel, la plateforme int` egre plusieurs modules essentiels assurant son bon
+fonctionnement, notamment un syst` eme d’authentification s´ ecuris´ e garantissant la confidentialit´ e
+des acc` es, un module de gestion des utilisateurs permettant l’administration des profils, un syst` eme
+de publication et de gestion des annonces facilitant les ´ echanges, ainsi qu’un service de messagerie
+interne permettant une communication directe et fluide entre les utilisateurs.
+
+===== PAGE 6 =====
+
+ENSA Marketplace – Rapport Technique
+Contents
+D´ edicace
+Remerciements
+R´ esum´ e
+Abstract
+1 Introduction 1
+Liste des abr´ eviations 2
+2 Contexte G´ en´ eral et Probl´ ematique 3
+3 Objectifs du Projet 3
+3.1 Objectif principal . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+3.2 Objectifs sp´ ecifiques . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+4 Analyse des besoins 4
+4.1 Acteurs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+4.2 Cas d’utilisation principaux . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+4.3 Diagramme de cas d’utilisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+4.4 R` egles de gestion (RG) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+4.5 Parcours utilisateurs (Workflows) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+4.5.1 Parcours Acheteur . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+4.5.2 Parcours Vendeur . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+4.6 Carte de navigation (sitemap simplifi´ e) . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+4.7 Contraintes et hypoth` eses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+5 Cahier des charges 8
+5.1 Exigences fonctionnelles (EF) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+5.2 Exigences non-fonctionnelles (ENF) . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+6 Technologies Utilis´ ees 9
+7 Architecture du Syst` eme 12
+7.1 Arborescence du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+7.2 Description de l’architecture . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+7.3 Fichiers cl´ es et leur rˆ ole . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+===== PAGE 7 =====
+
+ENSA Marketplace – Rapport Technique
+7.4 Analyse de conception . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+8 Mod´ elisation de la Base de Donn´ ees 15
+8.1 Structure g´ en´ erale de la base de donn´ ees . . . . . . . . . . . . . . . . . . . . . . . . . 15
+8.2 Mod´ elisation visuelle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+8.3 Relations entre les entit´ es . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+8.4 Choix de conception et normalisation . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+8.5 Apports de la mod´ elisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+9 Fonctionnalit´ es Principales 17
+9.1 Authentification et s´ ecurit´ e . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+9.2 Gestion du profil utilisateur . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+9.3 Messagerie interne . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+9.4 Diagrammes de s´ equence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+9.4.1 Processus d’inscription et v´ erification e-mail . . . . . . . . . . . . . . . . . . . 19
+9.4.2 Processus de connexion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+10 S´ ecurit´ e de l’Application 20
+11 R´ esultats, Limites et Perspectives 22
+11.1 R´ esultats obtenus . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+11.2 Limites du syst` eme . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+11.3 Perspectives d’´ evolution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+11.4 Synth` ese critique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+12 Conclusion 25
+13 Annexes 26
+13.1 Annexe A — Pages principales (rˆ ole) . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+
+===== PAGE 8 =====
+
+ENSA Marketplace – Rapport Technique
+1 Introduction
+Dans un contexte mondial o` u la transformation num´ erique s’impose progressivement dans tous les
+secteurs, les ´ etablissements d’enseignement sup´ erieur connaissent ´ egalement une ´ evolution impor-
+tante de leurs pratiques internes et de leurs modes d’interaction. L’int´ egration des outils digitaux
+dans la vie ´ etudiante ne se limite plus ` a un simple support p´ edagogique, mais s’´ etend d´ esormais
+` a la facilitation des ´ echanges, ` a la gestion de l’information et ` a l’am´ elioration de la collaboration
+entre les membres de la communaut´ e universitaire.
+Cette ´ evolution s’accompagne de nouveaux besoins fonctionnels, notamment en mati` ere de
+plateformes capables de centraliser les interactions entre ´ etudiants et de proposer des services
+adapt´ es ` a leurs usages quotidiens. Dans ce cadre, l’absence de solutions d´ edi´ ees et structur´ ees
+peut limiter l’efficacit´ e des ´ echanges et r´ eduire les opportunit´ es de partage et de mutualisation des
+ressources au sein d’un mˆ eme ´ etablissement.
+C’est dans cette optique que s’inscrit ce projet, qui consiste ` a concevoir et d´ evelopper une
+application web de typeMarketPlacedestin´ ee aux ´ etudiants de l’ ´Ecole Nationale des Sciences
+Appliqu´ ees de Safi. L’objectif est de mettre en place un syst` eme num´ erique permettant de regrouper
+en un seul espace les diff´ erentes offres et demandes des utilisateurs, afin de fluidifier les interactions
+et d’am´ eliorer l’accessibilit´ e aux biens et services propos´ es au sein de la communaut´ e ´ etudiante.
+Au-del` a de la simple mise en relation, la plateforme envisag´ ee vise ` a instaurer un environnement
+structur´ e, coh´ erent et s´ ecuris´ e, dans lequel les ´ echanges peuvent s’effectuer de mani` ere fiable et
+transparente. Elle contribue ´ egalement ` a renforcer la dynamique collaborative entre ´ etudiants en
+favorisant l’entraide, le partage et l’optimisation des ressources disponibles.
+Enfin, cette introduction permet de situer le cadre g´ en´ eral du projet, de mettre en ´ evidence les
+probl´ ematiques auxquelles il r´ epond, ainsi que de pr´ esenter les principaux axes de conception et de
+d´ eveloppement adopt´ es pour la r´ ealisation de la solution propos´ ee.
+1
+
+===== PAGE 9 =====
+
+ENSA Marketplace – Rapport Technique
+Liste des abr´ eviations
+Table 1: Liste des abr´ eviations techniques
+Abr´ eviation Signification
+PHP Hypertext Preprocessor: langage de programmation
+cˆ ot´ e serveur principalement utilis´ e pour le d´ eveloppement
+d’applications web dynamiques. Il permet de traiter les
+requˆ etes utilisateur, d’interagir avec la base de donn´ ees et de
+g´ en´ erer du contenu HTML de mani` ere dynamique.
+MySQL Syst` eme de gestion de base de donn´ ees relationnelle
+(SGBDR) open-source permettant de stocker, organiser et in-
+terroger efficacement les donn´ ees structur´ ees de l’application.
+HTML HyperText Markup Language: langage de balisage stan-
+dard utilis´ e pour structurer le contenu des pages web. Il con-
+stitue la base de toute interface web.
+CSS Cascading Style Sheets: langage utilis´ e pour la mise en
+forme et le design des pages web.
+JavaScript (JS) Langage de programmation cˆ ot´ e client permettant de rendre
+les pages web interactives et dynamiques.
+Bootstrap Framework CSS facilitant la conception d’interfaces web re-
+sponsives et modernes.
+XAMPP Environnement de d´ eveloppement local regroupant Apache,
+MySQL, PHP et Perl.
+PHPMailer Biblioth` eque PHP permettant l’envoi s´ ecuris´ e d’e-mails via
+SMTP.
+SQL Structured Query Language: langage standard de gestion
+des bases de donn´ ees relationnelles.
+HTTP HyperText Transfer Protocol: protocole de communica-
+tion entre client et serveur web.
+MVC Model View Controller: architecture logicielle s´ eparant
+logique, interface et donn´ ees.
+Suite page suivante. . .
+2
+
+===== PAGE 10 =====
+
+ENSA Marketplace – Rapport Technique
+Abr´ eviation Signification
+API Application Programming Interface: interface permet-
+tant la communication entre syst` emes.
+2 Contexte G´ en´ eral et Probl´ ematique
+Dans un contexte marqu´ e par la transformation num´ erique des usages et l’´ evolution des modes
+d’interaction au sein des ´ etablissements d’enseignement sup´ erieur, les ´ etudiants sont de plus en
+plus amen´ es ` a recourir ` a des outils num´ eriques pour faciliter leurs ´ echanges quotidiens. Au sein
+d’une ´ ecole d’ing´ enieurs telle que l’ENSA Safi, ces besoins se manifestent notamment par le partage
+de ressources acad´ emiques, la vente ou l’achat de mat´ eriel (livres, ´ equipements ´ electroniques, four-
+nitures), ainsi que l’´ echange de services entre pairs.
+Toutefois, en l’absence d’une plateforme institutionnelle d´ edi´ ee, ces interactions s’effectuent
+g´ en´ eralement ` a travers des canaux informels, tels que les r´ eseaux sociaux ou des applications de
+messagerie. Bien que ces solutions offrent une certaine accessibilit´ e, elles pr´ esentent des limites
+significatives dans un contexte acad´ emique structur´ e. En effet, elles ne permettent ni une organi-
+sation optimale de l’information, ni une gestion efficace des annonces, ni une garantie suffisante en
+mati` ere de s´ ecurit´ e et de confidentialit´ e des donn´ ees.
+Par ailleurs, les plateformes g´ en´ eralistes de typeMarketPlaceexistantes ne sont pas sp´ ecifiquement
+con¸ cues pour r´ epondre aux exigences et aux contraintes d’un environnement universitaire. Elles
+souffrent d’un manque de contextualisation (absence de filtrage par ´ etablissement ou par commu-
+naut´ e), d’une surcharge informationnelle, ainsi que d’une exposition accrue ` a des risques tels que
+les fraudes, les contenus non pertinents ou les interactions non s´ ecuris´ ees.
+Dans ce cadre, il apparaˆ ıt n´ ecessaire de concevoir une solution num´ erique adapt´ ee, capable de
+structurer les ´ echanges entre ´ etudiants tout en garantissant un niveau ´ elev´ e de s´ ecurit´ e, de fiabilit´ e
+et d’ergonomie. Une telle plateforme doit non seulement r´ epondre aux besoins fonctionnels des
+utilisateurs, mais ´ egalement s’int´ egrer harmonieusement dans leur environnement acad´ emique.
+Ainsi, la probl´ ematique centrale de ce projet peut ˆ etre formul´ ee comme suit :comment concevoir
+et d´ evelopper une plateforme web d´ edi´ ee, s´ ecuris´ ee et intuitive, permettant d’optimiser les ´ echanges
+de biens et de services entre les ´ etudiants de l’ENSA Safi, tout en r´ epondant aux exigences de
+performance, de fiabilit´ e et d’exp´ erience utilisateur ?
+3 Objectifs du Projet
+3.1 Objectif principal
+L’objectif principal de ce projet est de concevoir et de d´ evelopper une application web de type
+MarketPlace, sp´ ecifiquement d´ edi´ ee aux ´ etudiants de l’ENSA Safi, permettant de faciliter la publi-
+3
+
+===== PAGE 11 =====
+
+ENSA Marketplace – Rapport Technique
+cation, la consultation et l’´ echange d’annonces dans un environnement num´ erique structur´ e, s´ ecuris´ e
+et ergonomique.
+Au-del` a de la simple mise en relation des utilisateurs, cette application vise ` a instaurer un
+´ ecosyst` eme num´ erique fiable favorisant les interactions entre ´ etudiants, tout en garantissant la con-
+fidentialit´ e des donn´ ees, l’int´ egrit´ e des ´ echanges et une exp´ erience utilisateur optimale. L’objectif
+est ainsi de proposer une solution compl` ete, capable de r´ epondre aux besoins r´ eels de la commu-
+naut´ e ´ etudiante tout en respectant les bonnes pratiques du d´ eveloppement web moderne et de
+l’ing´ enierie logicielle.
+3.2 Objectifs sp´ ecifiques
+Afin d’atteindre l’objectif principal, plusieurs objectifs sp´ ecifiques ont ´ et´ e d´ efinis, couvrant ` a la fois
+les dimensions fonctionnelles, techniques et s´ ecuritaires du projet :
+•Conception d’une interface utilisateur intuitive et responsive :D´ evelopper une inter-
+face ergonomique, moderne et accessible, adapt´ ee ` a diff´ erents types de dispositifs (ordinateurs,
+tablettes, smartphones), permettant une navigation fluide et une prise en main rapide par les
+utilisateurs.
+•Impl´ ementation d’un syst` eme d’authentification s´ ecuris´ e :Mettre en place un m´ ecanisme
+fiable d’inscription et de connexion, garantissant l’identification des utilisateurs et la protec-
+tion de leurs comptes ` a travers des techniques de s´ ecurit´ e avanc´ ees (hachage des mots de
+passe, gestion des sessions, etc.).
+•Gestion compl` ete des annonces :Permettre aux utilisateurs de cr´ eer, modifier, consulter
+et supprimer des annonces de mani` ere autonome, tout en assurant une structuration claire
+des informations (titre, description, cat´ egorie, images) afin d’optimiser leur visibilit´ e et leur
+pertinence.
+•Int´ egration d’un syst` eme de messagerie interne :Offrir un canal de communication
+direct entre les utilisateurs, facilitant les ´ echanges autour des annonces publi´ ees, tout en
+conservant les interactions au sein de la plateforme pour plus de s´ ecurit´ e et de tra¸ cabilit´ e.
+•Assurer la protection des donn´ ees utilisateurs :Mettre en œuvre des m´ ecanismes
+de s´ ecurit´ e visant ` a garantir la confidentialit´ e, l’int´ egrit´ e et la disponibilit´ e des donn´ ees,
+notamment ` a travers la validation des entr´ ees, la protection contre les acc` es non autoris´ es et
+la s´ ecurisation des op´ erations sensibles.
+4 Analyse des besoins
+4
+
+===== PAGE 12 =====
+
+ENSA Marketplace – Rapport Technique
+4.1 Acteurs
+Afin de d´ elimiter le p´ erim` etre fonctionnel de la plateforme, trois cat´ egories d’acteurs ont ´ et´ e iden-
+tifi´ ees :
+•Visiteur: utilisateur non connect´ e pouvant uniquement consulter la page d’accueil et
+s’inscrire.
+•Utilisateur: ´ etudiant inscrit et v´ erifi´ e ayant acc` es ` a l’ensemble des fonctionnalit´ es (publi-
+cation, messagerie, gestion de profil).
+•Administrateur(optionnel, non impl´ ement´ e dans le MVP) : rˆ ole d´ edi´ e ` a la gestion avanc´ ee
+et ` a la mod´ eration.
+4.2 Cas d’utilisation principaux
+L’analyse fonctionnelle a permis de d´ egager les cas d’utilisation fondamentaux suivants :
+•Inscription (avec v´ erification par e-mail).
+•Connexion / D´ econnexion.
+•Consulter la liste des annonces (Dashboard).
+•Publier une nouvelle annonce (avec upload d’image).
+•Contacter un vendeur (Appel, E-mail, ou Chat interne).
+• ´Echanger des messages priv´ es via la messagerie int´ egr´ ee.
+•Modifier son profil utilisateur.
+•Supprimer son compte (et toutes les donn´ ees associ´ ees).
+•R´ einitialisation du mot de passe (Mot de passe oubli´ e).
+4.3 Diagramme de cas d’utilisation
+Le diagramme UML suivant synth´ etise les interactions entre les acteurs et le syst` eme :
+5
+
+===== PAGE 13 =====
+
+ENSA Marketplace – Rapport Technique
+Figure 1: Diagramme de cas d’utilisation - EnsaMarket
+6
+
+===== PAGE 14 =====
+
+ENSA Marketplace – Rapport Technique
+4.4 R` egles de gestion (RG)
+Les r` egles m´ etier suivantes garantissent la coh´ erence et la s´ ecurit´ e des donn´ ees au sein de l’application
+:
+RG1Un utilisateur ne peut se connecter que si son compte est v´ erifi´ e (isverified = 1).
+RG2L’adresse e-mail doit ˆ etre unique dans la tableusers.
+RG3Le mot de passe est stock´ e sous forme de hash (bcrypt) et jamais en clair.
+RG4Chaque annonce (post) est associ´ ee ` a un et un seul utilisateur (posts.userid).
+RG5Un utilisateur ne peut pas initier une conversation ni s’envoyer un message ` a lui-mˆ eme.
+RG6Les fichiers images upload´ es doivent avoir une extension autoris´ ee (jpg, png, jpeg) et une
+taille limit´ ee.
+RG7Lors de la suppression d’un compte utilisateur, toutes ses annonces et les images associ´ ees
+sont supprim´ ees en cascade.
+4.5 Parcours utilisateurs (Workflows)
+4.5.1 Parcours Acheteur
+Le parcours type d’un ´ etudiant cherchant ` a acqu´ erir un bien ou un service se d´ eroule comme suit :
+1. Se connecter ` a la plateforme.
+2. Consulter le tableau de bord (Dashboard) listant les annonces.
+3. Ouvrir une annonce pour en voir les d´ etails.
+4. Contacter le vendeur via l’un des canaux propos´ es : Appel direct (tel:), E-mail (mailto:),
+ou Messagerie instantan´ ee (Chat).
+4.5.2 Parcours Vendeur
+Le parcours type d’un ´ etudiant proposant un article ` a la vente se d´ eroule comme suit :
+1. Se connecter ` a la plateforme.
+2. Remplir le formulaire de cr´ eation d’annonce (titre, description, t´ el´ echargement d’image, prix).
+3. Publier l’annonce.
+4. R´ epondre aux sollicitations des acheteurs potentiels via le module de chat.
+5. G´ erer son profil et ses annonces actives.
+7
+
+===== PAGE 15 =====
+
+ENSA Marketplace – Rapport Technique
+4.6 Carte de navigation (sitemap simplifi´ e)
+index.php
+Login.php Sign.php
+verify.phpDashBoard.phpCreatePost.php
+post.php
+messanger.php
+chat.phpProfile.php
+4.7 Contraintes et hypoth` eses
+Le d´ eveloppement du MVP repose sur les hypoth` eses et contraintes suivantes :
+•Environnement :L’application est con¸ cue pour une ex´ ecution en environnement local via
+XAMPP/WAMP (localhost).
+•Services tiers :L’envoi d’e-mails fonctionnels (v´ erification, mot de passe oubli´ e) n´ ecessite
+un compte SMTP valide (ex: Gmail).
+•Fonctionnalit´ es non finalis´ ees :Les modules Requests et Notifications sont pr´ esents
+dans l’interface mais non actifs dans cette version.
+•Stockage :Les fichiers upload´ es sont stock´ es localement dans le r´ epertoireuploads/.
+5 Cahier des charges
+5.1 Exigences fonctionnelles (EF)
+EF1Un visiteur peut consulter la page d’accueil.
+EF2Un utilisateur peut cr´ eer un compte.
+EF3Le compte doit ˆ etre v´ erifi´ e via e-mail avant connexion.
+EF4Connexion / d´ econnexion.
+EF5Publication d’annonces avec image.
+8
+
+===== PAGE 16 =====
+
+ENSA Marketplace – Rapport Technique
+EF6Consultation des annonces (liste).
+EF7Contact vendeur : appel, e-mail, chat.
+EF8Messagerie : envoyer/recevoir des messages.
+EF9Profil : afficher / modifier les informations.
+EF10Mot de passe oubli´ e : lien de r´ einitialisation.
+EF11Suppression du compte.
+5.2 Exigences non-fonctionnelles (ENF)
+ENF1 (S´ ecurit´ e): hashage des mots de passe, protection minimale contre les entr´ ees malveillantes.
+ENF2 (Utilisabilit´ e): interface simple et responsive (Bootstrap).
+ENF3 (Performance): chargement acceptable en environnement local (XAMPP).
+ENF4 (Maintenabilit´ e): code structur´ e, ´ el´ ements partag´ es r´ eutilisables (navbar commune).
+ENF5 (Portabilit´ e): ex´ ecutable sur un serveur PHP standard + MySQL.
+6 Technologies Utilis´ ees
+Le choix des technologies adopt´ ees dans le cadre de ce projet s’inscrit dans une d´ emarche rigoureuse
+d’ing´ enierie, visant ` a concilier performance, fiabilit´ e, maintenabilit´ e et ad´ equation avec les besoins
+fonctionnels identifi´ es. Au-del` a de leur simple popularit´ e, les outils s´ electionn´ es r´ epondent ` a des
+crit` eres pr´ ecis, notamment leur maturit´ e technologique, leur compatibilit´ e mutuelle, la richesse de
+leur ´ ecosyst` eme, ainsi que leur capacit´ e ` a supporter une mont´ ee en charge progressive du syst` eme.
+Dans une perspective acad´ emique et professionnelle, il a ´ et´ e privil´ egi´ e une architecture bas´ ee
+sur des technologies web standards, permettant non seulement de garantir une compr´ ehension
+approfondie des m´ ecanismes fondamentaux du d´ eveloppement web, mais ´ egalement d’assurer une
+´ evolutivit´ e future du projet vers des architectures plus complexes (frameworks MVC, APIs REST,
+etc.).
+Analyse globale de l’architecture technologique
+L’architecture retenue repose sur un mod` ele client–serveur classique, dans lequel :
+•leclient(navigateur web) est responsable de l’affichage, de l’interaction utilisateur et de la
+validation initiale des donn´ ees ;
+•leserveurassure le traitement des requˆ etes, l’application de la logique m´ etier et l’acc` es aux
+donn´ ees persistantes ;
+•lesyst` eme de gestion de base de donn´ eesgarantit la structuration, la coh´ erence et la
+durabilit´ e des informations.
+9
+
+===== PAGE 17 =====
+
+ENSA Marketplace – Rapport Technique
+Cette s´ eparation des responsabilit´ es permet d’am´ eliorer la modularit´ e du syst` eme, de faciliter
+sa maintenance et de renforcer sa s´ ecurit´ e globale.
+Table 2: Analyse comparative et justification des technologies
+utilis´ ees
+Technologie Justification d´ etaill´ ee et analyse approfondie
+PHP PHP constitue le pilier central de la couche serveur de
+l’application. Son choix repose sur sa capacit´ e ` a g´ erer effi-
+cacement les interactions HTTP, ` a traiter les formulaires util-
+isateurs et ` a assurer une communication fluide avec la base de
+donn´ ees.
+D’un point de vue p´ edagogique, l’utilisation de PHP permet
+d’appr´ ehender les concepts fondamentaux du d´ eveloppement
+back-end sans recourir ` a des abstractions complexes. Cela fa-
+vorise une meilleure compr´ ehension des m´ ecanismes internes
+tels que le cycle requˆ ete-r´ eponse et la s´ ecurisation des entr´ ees
+utilisateur.
+MySQL MySQL est utilis´ e comme syst` eme de gestion de base de
+donn´ ees relationnelle pour assurer le stockage structur´ e des
+donn´ ees. Son mod` ele relationnel permet de repr´ esenter de
+mani` ere coh´ erente les entit´ es principales du syst` eme (utilisa-
+teurs, annonces, messages) ainsi que leurs relations.
+L’utilisation de MySQL facilite la mise en œuvre de contraintes
+d’int´ egrit´ e (cl´ es primaires, cl´ es ´ etrang` eres), garantissant ainsi la
+coh´ erence des donn´ ees. Ses performances et sa capacit´ e ` a g´ erer
+de grands volumes de donn´ ees en font une solution adapt´ ee ` a
+l’´ evolution future du projet.
+Suite page suivante. . .
+10
+
+===== PAGE 18 =====
+
+ENSA Marketplace – Rapport Technique
+Technologie Justification d´ etaill´ ee et analyse approfondie
+HTML / CSS /
+JavaScript
+Ces technologies constituent le socle incontournable de toute
+application web moderne.
+HTMLassure la structuration s´ emantique du contenu, essen-
+tiel pour l’accessibilit´ e et le r´ ef´ erencement.
+CSSpermet de d´ efinir une charte graphique coh´ erente et pro-
+fessionnelle, contribuant directement ` a l’exp´ erience utilisateur.
+JavaScriptjoue un rˆ ole d´ eterminant dans l’interactivit´ e :
+validation cˆ ot´ e client, interactions dynamiques et am´ elioration
+de la r´ eactivit´ e globale de l’interface.
+Bootstrap 5 Le recours ` a Bootstrap 5 s’inscrit dans une volont´ e d’optimiser
+le processus de d´ eveloppement front-end tout en garantissant
+une qualit´ e visuelle ´ elev´ ee. Ce framework propose un syst` eme
+de grille flexible ainsi qu’un ensemble de composants pr´ econ¸ cus
+(boutons, formulaires, cartes, modales).
+Bootstrap int` egre nativement des m´ ecanismes derespon-
+sive design, permettant ` a l’application de s’adapter automa-
+tiquement aux diff´ erentes tailles d’´ ecran (ordinateurs, tablettes,
+smartphones).
+PHPMailer PHPMailer est une biblioth` eque avanc´ ee d´ edi´ ee ` a l’envoi d’e-
+mails en PHP. Elle garantit une communication fiable et
+s´ ecuris´ ee entre le syst` eme et les utilisateurs. Contrairement ` a la
+fonction nativemail()de PHP, PHPMailer offre une meilleure
+gestion des protocoles SMTP (authentification, chiffrement
+TLS/SSL).
+Dans ce projet, elle est utilis´ ee pour la confirmation
+d’inscription, la r´ ecup´ eration de mot de passe et l’envoi de no-
+tifications.
+Suite page suivante. . .
+11
+
+===== PAGE 19 =====
+
+ENSA Marketplace – Rapport Technique
+Technologie Justification d´ etaill´ ee et analyse approfondie
+XAMPP XAMPP est l’environnement de d´ eveloppement local utilis´ e.
+Il int` egre un serveur Apache, un moteur PHP et un serveur
+MySQL, permettant de reproduire fid` element les conditions
+d’un environnement de production.
+L’utilisation de XAMPP facilite les phases de test et de vali-
+dation en permettant un d´ eploiement rapide de l’application en
+local. C’est un outil p´ edagogique pertinent pour comprendre
+le fonctionnement global d’un serveur web et les interactions
+entre ses diff´ erents composants.
+Synth` ese et justification globale
+L’ensemble des technologies s´ electionn´ ees forme un ´ ecosyst` eme coh´ erent et compl´ ementaire, per-
+mettant de couvrir l’ensemble des besoins fonctionnels et techniques du projet. Cette stack tech-
+nologique pr´ esente l’avantage d’ˆ etre ` a la fois accessible pour un projet acad´ emique et suffisamment
+robuste pour envisager une ´ evolution vers un environnement r´ eel.
+En outre, cette approche favorise l’acquisition de comp´ etences fondamentales en d´ eveloppement
+web, tout en respectant les bonnes pratiques en mati` ere de conception logicielle, de s´ ecurit´ e et
+d’exp´ erience utilisateur. Elle constitue ainsi une base solide pour des d´ eveloppements futurs plus
+avanc´ es, notamment l’int´ egration de frameworks modernes, la mise en place d’architectures dis-
+tribu´ ees ou encore le d´ eploiement sur des infrastructures cloud.
+7 Architecture du Syst` eme
+L’architecture du syst` eme constitue un ´ el´ ement fondamental dans la conception de toute application
+web, dans la mesure o` u elle d´ efinit l’organisation globale des composants logiciels ainsi que les
+interactions entre les diff´ erentes couches du syst` eme. Dans le cadre de ce projet, une architecture de
+typeclient–serveura ´ et´ e adopt´ ee, conform´ ement aux standards du d´ eveloppement web moderne.
+Ce choix repose sur sa simplicit´ e conceptuelle, sa robustesse, ainsi que sa capacit´ e ` a s´ eparer
+clairement les responsabilit´ es entre la couche de pr´ esentation (interface utilisateur), la couche de
+logique m´ etier (traitement cˆ ot´ e serveur) et la couche de persistance des donn´ ees (base de donn´ ees).
+Cette s´ eparation permet d’am´ eliorer la maintenabilit´ e du syst` eme, de faciliter son ´ evolution future
+et de renforcer sa s´ ecurit´ e globale.
+12
+
+===== PAGE 20 =====
+
+ENSA Marketplace – Rapport Technique
+7.1 Arborescence du projet
+L’organisation du projet suit une structure logique et modulaire, visant ` a assurer une meilleure lisi-
+bilit´ e du code, une s´ eparation claire des responsabilit´ es et une facilit´ e de maintenance. L’arborescence
+globale est pr´ esent´ ee ci-dessous :
+/project
+/config
+database.php
+/styles
+(feuilles de style CSS)
+/uploads
+(fichiers upload´ es par les utilisateurs)
+/pages
+/partials
+navbar.php
+login.php
+logout.php
+post.php
+reset_password.php
+send_password_reset.php
+Sign.php
+verify.php
+CreatePost.php
+delete_account.php
+editProfile.php
+dashboard.php
+profile.php
+load_posts.php
+forgot_password.php
+index.php
+/chat
+chat.php
+get_message.php
+messanger.php
+send_message.php
+.env (variables d’environnement)
+13
+
+===== PAGE 21 =====
+
+ENSA Marketplace – Rapport Technique
+Cette structure refl` ete une organisation par couches fonctionnelles, o` u chaque dossier joue un
+rˆ ole pr´ ecis dans le fonctionnement global de l’application. Elle facilite ´ egalement la collaboration
+entre d´ eveloppeurs en permettant une s´ eparation claire des modules.
+7.2 Description de l’architecture
+L’architecture du syst` eme peut ˆ etre analys´ ee selon trois niveaux principaux :
+•Couche de pr´ esentation (Front-end): repr´ esent´ ee par les fichiers HTML, CSS et JavaScript,
+elle est responsable de l’interface utilisateur et de l’interaction avec l’utilisateur final. Elle
+assure l’affichage des donn´ ees et la capture des actions utilisateurs.
+•Couche m´ etier (Back-end): impl´ ement´ ee principalement en PHP, elle constitue le cœur
+logique de l’application. Elle traite les requˆ etes utilisateur, applique les r` egles m´ etier, g` ere
+l’authentification, la validation des donn´ ees et les op´ erations sur la base de donn´ ees.
+•Couche de donn´ ees: assur´ ee par MySQL, elle permet le stockage persistant des infor-
+mations (utilisateurs, annonces, messages) et garantit leur int´ egrit´ e ` a travers des relations
+structur´ ees et des contraintes d’int´ egrit´ e.
+Cette architecture en couches permet une meilleure organisation du code et favorise une s´ eparation
+claire des responsabilit´ es, ce qui am´ eliore significativement la maintenabilit´ e et la scalabilit´ e du
+syst` eme.
+7.3 Fichiers cl´ es et leur rˆ ole
+Certains fichiers jouent un rˆ ole central dans le fonctionnement de l’application et constituent le
+noyau de la configuration et de la communication avec la base de donn´ ees :
+•config.php: Ce fichier regroupe l’ensemble des param` etres globaux de l’application, tels
+que les constantes de configuration, les chemins des ressources et les param` etres g´ en´ eraux
+du syst` eme. Il permet d’assurer une centralisation des configurations afin de faciliter la
+maintenance et les modifications futures.
+•database.php: Ce fichier est responsable de la gestion de la connexion ` a la base de donn´ ees
+MySQL. Il encapsule les param` etres de connexion (hˆ ote, nom de la base, utilisateur, mot de
+passe) et fournit une interface centralis´ ee pour ex´ ecuter les requˆ etes SQL de mani` ere s´ ecuris´ ee
+et structur´ ee.
+•index.php: Il constitue le point d’entr´ ee principal de l’application. Il redirige les utilisateurs
+vers les diff´ erentes sections du site en fonction de leur ´ etat d’authentification et assure le
+routage initial des requˆ etes.
+14
+
+===== PAGE 22 =====
+
+ENSA Marketplace – Rapport Technique
+7.4 Analyse de conception
+L’architecture adopt´ ee pr´ esente plusieurs avantages significatifs. Tout d’abord, elle permet une
+s´ eparation claire entre les diff´ erentes couches du syst` eme, ce qui facilite la maintenance et l’´ evolution
+du code. Ensuite, elle am´ eliore la r´ eutilisabilit´ e des composants, notamment grˆ ace ` a la centralisation
+des configurations et des acc` es ` a la base de donn´ ees.
+Par ailleurs, cette structure modulaire permet d’envisager des ´ evolutions futures telles que
+l’int´ egration d’un framework MVC, la migration vers une architecture RESTful ou encore le d´ eploiement
+sur un serveur cloud sans modifications majeures de la logique existante.
+Ainsi, l’architecture mise en place constitue une base solide, ´ evolutive et conforme aux bonnes
+pratiques du d´ eveloppement d’applications web modernes.
+8 Mod´ elisation de la Base de Donn´ ees
+La conception de la base de donn´ ees constitue une ´ etape essentielle dans le d´ eveloppement de
+l’application, dans la mesure o` u elle conditionne directement la coh´ erence, la performance et
+l’´ evolutivit´ e du syst` eme. Dans le cadre de ce projet, une approche relationnelle a ´ et´ e adopt´ ee, per-
+mettant de structurer les donn´ ees de mani` ere logique et normalis´ ee, tout en assurant leur int´ egrit´ e
+et leur accessibilit´ e.
+Le mod` ele retenu repose sur une analyse fonctionnelle des besoins de l’application, identifiant
+les principales entit´ es du syst` eme ainsi que leurs interactions. L’objectif est de garantir une organ-
+isation optimis´ ee des donn´ ees afin de faciliter les op´ erations de lecture, d’´ ecriture et de mise ` a jour,
+tout en limitant la redondance et les incoh´ erences.
+8.1 Structure g´ en´ erale de la base de donn´ ees
+La base de donn´ ees de la plateformeMarketPlace ENSAest principalement constitu´ ee de trois
+tables fondamentales, chacune jouant un rˆ ole sp´ ecifique dans le fonctionnement global du syst` eme
+:
+•Users: cette table contient l’ensemble des informations relatives aux utilisateurs de la plate-
+forme, notamment les donn´ ees d’identification (nom, pr´ enom, email), les identifiants de con-
+nexion, ainsi que les informations de profil. Elle constitue l’entit´ e centrale du syst` eme, car
+elle est ` a l’origine de toutes les interactions.
+•Posts: cette table repr´ esente les annonces publi´ ees par les utilisateurs. Elle inclut des at-
+tributs tels que le titre, la description, la cat´ egorie, les images associ´ ees, la date de publication
+ainsi que l’identifiant de l’utilisateur auteur de l’annonce.
+•Messages: cette table g` ere les ´ echanges de messages entre utilisateurs. Elle permet de
+stocker les conversations priv´ ees, incluant l’exp´ editeur, le destinataire, le contenu du message
+15
+
+===== PAGE 23 =====
+
+ENSA Marketplace – Rapport Technique
+et l’horodatage des ´ echanges.
+8.2 Mod´ elisation visuelle
+Figure 2: Mod` ele Conceptuel de Donn´ ees
+(MCD)
+Figure 3: Diagramme de classes UML
+8.3 Relations entre les entit´ es
+Le mod` ele relationnel adopt´ e repose sur des relations de typeun-` a-plusieurs (1:N), qui permet-
+tent de structurer efficacement les interactions entre les diff´ erentes entit´ es du syst` eme :
+•Relation Users – Posts :un utilisateur peut cr´ eer plusieurs annonces, tandis qu’une
+annonce appartient ` a un seul utilisateur. Cette relation permet de tracer clairement la prove-
+nance de chaque publication et d’assurer une gestion structur´ ee du contenu.
+•Relation Users – Messages :un utilisateur peut envoyer et recevoir plusieurs messages.
+Chaque message est associ´ e ` a un exp´ editeur et ` a un destinataire, ce qui permet de mod´ eliser
+un syst` eme de messagerie bilat´ erale entre les utilisateurs.
+16
+
+===== PAGE 24 =====
+
+ENSA Marketplace – Rapport Technique
+Ces relations sont impl´ ement´ ees ` a travers des cl´ es ´ etrang` eres, garantissant ainsi l’int´ egrit´ e
+r´ ef´ erentielle des donn´ ees et empˆ echant les incoh´ erences telles que la pr´ esence de messages ou
+d’annonces orphelins.
+8.4 Choix de conception et normalisation
+La base de donn´ ees a ´ et´ e con¸ cue selon les principes fondamentaux de la normalisation relationnelle
+afin de r´ eduire la redondance des donn´ ees et d’am´ eliorer leur coh´ erence. Chaque table est structur´ ee
+de mani` ere ` a repr´ esenter une entit´ e unique, avec des attributs clairement d´ efinis et non redondants.
+L’utilisation de cl´ es primaires et ´ etrang` eres permet d’assurer une liaison coh´ erente entre les
+diff´ erentes tables, tout en facilitant l’ex´ ecution de requˆ etes complexes telles que la r´ ecup´ eration des
+annonces par utilisateur ou l’historique des messages.
+8.5 Apports de la mod´ elisation
+Cette structuration offre plusieurs avantages significatifs. Elle permet tout d’abord une meilleure
+organisation des donn´ ees, rendant leur gestion plus intuitive et efficace. Ensuite, elle am´ eliore
+consid´ erablement les performances des requˆ etes grˆ ace ` a une conception optimis´ ee des relations.
+Enfin, cette mod´ elisation constitue une base solide pour les ´ evolutions futures du syst` eme,
+notamment l’ajout de nouvelles entit´ es (notifications, cat´ egories avanc´ ees, syst` emes de favoris) ou
+l’int´ egration de fonctionnalit´ es plus complexes sans remise en cause de l’architecture existante.
+9 Fonctionnalit´ es Principales
+Les fonctionnalit´ es impl´ ement´ ees au sein de la plateformeMarketPlace ENSAconstituent le cœur
+fonctionnel du syst` eme. Elles ont ´ et´ e con¸ cues de mani` ere ` a r´ epondre pr´ ecis´ ement aux besoins
+identifi´ es lors de l’analyse pr´ ealable, tout en garantissant une exp´ erience utilisateur fluide, intuitive
+et s´ ecuris´ ee. L’ensemble des modules d´ evelopp´ es s’inscrit dans une logique d’interaction simple
+entre utilisateurs, tout en assurant une gestion rigoureuse des donn´ ees et des acc` es.
+Fonctionnalit´ es cl´ es
+La plateforme offre un ensemble coh´ erent de fonctionnalit´ es essentielles incluant : un syst` eme
+d’authentification s´ ecuris´ e, la gestion compl` ete des annonces, un espace de messagerie interne,
+ainsi qu’un module de gestion de profil utilisateur. Ces fonctionnalit´ es sont int´ egr´ ees de
+mani` ere harmonieuse afin de constituer un environnement num´ erique complet d´ edi´ e aux
+´ echanges entre ´ etudiants.
+17
+
+===== PAGE 25 =====
+
+ENSA Marketplace – Rapport Technique
+9.1 Authentification et s´ ecurit´ e
+Le module d’authentification constitue le point d’entr´ ee principal de l’application et joue un rˆ ole
+fondamental dans la s´ ecurisation de l’acc` es ` a la plateforme. Il repose sur un syst` eme d’inscription
+et de connexion permettant d’identifier de mani` ere unique chaque utilisateur.
+Lors de l’inscription, les informations fournies par l’utilisateur sont valid´ ees cˆ ot´ e serveur afin de
+garantir leur conformit´ e et leur int´ egrit´ e. Les mots de passe sont syst´ ematiquement transform´ es ` a
+l’aide de fonctions de hachage s´ ecuris´ ees (bcrypt), empˆ echant ainsi leur stockage en clair dans la
+base de donn´ ees.
+Le m´ ecanisme de connexion repose sur la gestion de sessions s´ ecuris´ ees, permettant de maintenir
+l’´ etat de l’utilisateur tout au long de sa navigation. Ce syst` eme garantit que seules les personnes
+authentifi´ ees peuvent acc´ eder aux fonctionnalit´ es sensibles de la plateforme, telles que la publication
+d’annonces ou l’acc` es ` a la messagerie.
+Par ailleurs, des mesures de protection suppl´ ementaires sont mises en place afin de limiter les
+risques li´ es aux attaques courantes (injection SQL, falsification de session, tentatives d’acc` es non
+autoris´ e).
+9.2 Gestion du profil utilisateur
+Le module de gestion de profil permet ` a chaque utilisateur de personnaliser et de mettre ` a jour
+ses informations personnelles. Cette fonctionnalit´ e joue un rˆ ole important dans l’adaptation de la
+plateforme aux besoins individuels des utilisateurs.
+Chaque profil contient des informations telles que le nom, l’adresse email, la photo de profil ainsi
+que d’´ eventuelles informations compl´ ementaires. L’utilisateur dispose de la possibilit´ e de modifier
+ces donn´ ees ` a tout moment via une interface d´ edi´ ee.
+D’un point de vue technique, chaque modification est soumise ` a une validation cˆ ot´ e serveur
+afin de garantir la coh´ erence des donn´ ees et d’´ eviter toute insertion d’informations invalides ou
+malveillantes. Ce module contribue ´ egalement ` a renforcer l’identification des utilisateurs au sein
+de la plateforme, favorisant ainsi la confiance entre les membres.
+9.3 Messagerie interne
+Le module de messagerie interne permet d’assurer une communication directe entre les utilisateurs
+de la plateforme. Il s’agit d’un ´ el´ ement essentiel favorisant l’interaction et la n´ egociation entre les
+parties int´ eress´ ees par une annonce.
+Chaque utilisateur peut initier une conversation avec un autre utilisateur, g´ en´ eralement dans
+le cadre d’une annonce sp´ ecifique. Les messages sont stock´ es dans la base de donn´ ees avec des
+informations pr´ ecises telles que l’exp´ editeur, le destinataire, le contenu et la date d’envoi.
+Ce syst` eme de messagerie permet de centraliser les ´ echanges au sein de la plateforme, ´ evitant
+ainsi le recours ` a des applications externes. Il contribue ´ egalement ` a renforcer la s´ ecurit´ e des
+18
+
+===== PAGE 26 =====
+
+ENSA Marketplace – Rapport Technique
+interactions en conservant un historique des conversations.
+D’un point de vue fonctionnel, ce module am´ eliore significativement la fluidit´ e des ´ echanges et
+favorise une interaction rapide et structur´ ee entre les utilisateurs, ce qui constitue un ´ el´ ement cl´ e
+de l’efficacit´ e globale de la plateforme.
+9.4 Diagrammes de s´ equence
+9.4.1 Processus d’inscription et v´ erification e-mail
+Figure 4: Diagramme de s´ equence - Inscription avec v´ erification e-mail
+19
+
+===== PAGE 27 =====
+
+ENSA Marketplace – Rapport Technique
+9.4.2 Processus de connexion
+Figure 5: Diagramme de s´ equence - Connexion utilisateur
+10 S´ ecurit´ e de l’Application
+La s´ ecurit´ e constitue un pilier fondamental dans la conception et le d´ eveloppement de la plateforme
+MarketPlace ENSA. En effet, dans un environnement o` u des utilisateurs ´ echangent des informations
+personnelles, des messages priv´ es et publient du contenu potentiellement sensible, il est indispens-
+able de mettre en place un ensemble de m´ ecanismes de protection robustes afin de garantir la
+confidentialit´ e, l’int´ egrit´ e et la disponibilit´ e des donn´ ees.
+L’approche adopt´ ee dans ce projet repose sur une strat´ egie de s´ ecurit´ e multicouche, couvrant
+20
+
+===== PAGE 28 =====
+
+ENSA Marketplace – Rapport Technique
+` a la fois la protection des donn´ ees, la s´ ecurisation des acc` es, ainsi que le contrˆ ole des entr´ ees et
+des fichiers utilisateurs. Cette d´ emarche permet de r´ eduire significativement les risques li´ es aux
+attaques courantes dans les applications web modernes.
+Principaux m´ ecanismes de s´ ecurit´ e impl´ ement´ es
+•Hashage des mots de passe avec bcrypt :Les mots de passe des utilisateurs ne sont
+jamais stock´ es en clair dans la base de donn´ ees. Ils sont syst´ ematiquement transform´ es ` a
+l’aide de l’algorithme de hachage bcrypt, reconnu pour sa robustesse et son adaptation aux
+standards modernes de s´ ecurit´ e. Cet algorithme int` egre un m´ ecanisme de salage (salt) ainsi
+qu’un facteur de coˆ ut ajustable, rendant les attaques par force brute ou par tables arc-en-
+ciel extrˆ emement difficiles. Ainsi, mˆ eme en cas de compromission de la base de donn´ ees, les
+informations sensibles restent prot´ eg´ ees.
+•Gestion s´ ecuris´ ee des sessions :La plateforme utilise un syst` eme de sessions cˆ ot´ e serveur
+afin de maintenir l’´ etat d’authentification des utilisateurs. Chaque session est associ´ ee ` a
+un identifiant unique et temporaire, ce qui permet de limiter les risques de d´ etournement
+de session. Des bonnes pratiques sont ´ egalement appliqu´ ees, telles que la r´ eg´ en´ eration des
+identifiants de session lors de la connexion et la d´ econnexion, ainsi que la limitation de leur
+dur´ ee de vie.
+•Validation stricte des entr´ ees utilisateur :Toutes les donn´ ees saisies par les utilisateurs
+sont syst´ ematiquement valid´ ees et filtr´ ees cˆ ot´ e serveur avant d’ˆ etre trait´ ees ou stock´ ees. Cette
+validation permet de pr´ evenir les attaques de type injection SQL, XSS (Cross-Site Scripting)
+et autres formes d’exploitation des failles d’entr´ ee. Les requˆ etes vers la base de donn´ ees sont
+´ egalement s´ ecuris´ ees ` a l’aide de m´ ecanismes tels que les requˆ etes pr´ epar´ ees.
+•Protection contre les acc` es non autoris´ es :L’acc` es aux diff´ erentes fonctionnalit´ es de la
+plateforme est contrˆ ol´ e par un syst` eme d’autorisation bas´ e sur l’´ etat de l’utilisateur (authen-
+tifi´ e ou non). Certaines pages et op´ erations sensibles sont prot´ eg´ ees afin de garantir qu’elles ne
+soient accessibles qu’aux utilisateurs disposant des droits appropri´ es. Ce m´ ecanisme permet
+de pr´ evenir les tentatives d’acc` es direct non autoris´ e via l’URL.
+•Upload s´ ecuris´ e des fichiers :Le syst` eme permet aux utilisateurs de t´ el´ everser des fichiers
+(notamment des images associ´ ees aux annonces). Afin de garantir la s´ ecurit´ e du serveur,
+plusieurs contrˆ oles sont mis en place : v´ erification du type de fichier, limitation de la taille,
+renommage s´ ecuris´ e des fichiers et stockage dans un r´ epertoire d´ edi´ e non ex´ ecutable. Ces
+mesures permettent de r´ eduire les risques d’injection de fichiers malveillants.
+21
+
+===== PAGE 29 =====
+
+ENSA Marketplace – Rapport Technique
+Analyse globale et impact de la s´ ecurit´ e
+L’ensemble de ces m´ ecanismes de s´ ecurit´ e contribue ` a ´ etablir un environnement fiable et contrˆ ol´ e
+pour les utilisateurs de la plateforme. La combinaison du chiffrement des donn´ ees sensibles, du
+contrˆ ole des acc` es et de la validation stricte des entr´ ees permet de r´ eduire consid´ erablement la
+surface d’attaque du syst` eme.
+De plus, ces choix s’inscrivent dans une d´ emarche conforme aux bonnes pratiques du d´ eveloppement
+web s´ ecuris´ e, en tenant compte des vuln´ erabilit´ es les plus courantes identifi´ ees dans les applications
+PHP/MySQL.
+Ainsi, la s´ ecurit´ e ne doit pas ˆ etre consid´ er´ ee comme un module isol´ e, mais plutˆ ot comme une
+composante transversale int´ egr´ ee ` a l’ensemble de l’architecture du syst` eme, garantissant la confiance
+des utilisateurs et la p´ erennit´ e de la plateforme.
+11 R´ esultats, Limites et Perspectives
+Cette section propose une analyse critique et structur´ ee des r´ esultats obtenus ` a l’issue du d´ eveloppement
+de la plateformeMarketPlace ENSA. Elle permet non seulement d’´ evaluer le niveau d’atteinte des
+objectifs fix´ es initialement, mais ´ egalement de situer le projet dans une d´ emarche d’am´ elioration
+continue, propre aux processus d’ing´ enierie logicielle modernes. L’´ evaluation porte ` a la fois sur les
+aspects fonctionnels, techniques et organisationnels du syst` eme, tout en mettant en ´ evidence ses
+forces et ses axes d’´ evolution.
+11.1 R´ esultats obtenus
+Le d´ eveloppement de l’application a abouti ` a la r´ ealisation d’un syst` eme web fonctionnel, coh´ erent et
+globalement conforme aux sp´ ecifications d´ efinies lors de la phase d’analyse. L’ensemble des modules
+principaux a ´ et´ e impl´ ement´ e avec succ` es, permettant d’assurer les fonctionnalit´ es essentielles d’une
+plateforme de typemarketplaceuniversitaire.
+Sur le plan fonctionnel, le syst` eme permet d´ esormais :
+•la cr´ eation et la gestion de comptes utilisateurs s´ ecuris´ es ;
+•la publication, consultation, modification et suppression d’annonces ;
+•la mise en relation directe entre utilisateurs via un syst` eme de messagerie interne ;
+•la gestion personnalis´ ee des profils utilisateurs.
+L’int´ egration entre les diff´ erentes couches de l’application (pr´ esentation, logique m´ etier et per-
+sistance des donn´ ees) a ´ et´ e r´ ealis´ ee de mani` ere coh´ erente, garantissant une bonne fluidit´ e des
+interactions et une stabilit´ e globale du syst` eme.
+22
+
+===== PAGE 30 =====
+
+ENSA Marketplace – Rapport Technique
+Sur le plan technique, l’utilisation combin´ ee de PHP, MySQL et des technologies front-end
+modernes a permis de construire une architecture l´ eg` ere mais efficace. L’interface utilisateur est
+jug´ ee intuitive, grˆ ace ` a l’utilisation de composants responsives et ` a une organisation claire des
+fonctionnalit´ es.
+Enfin, sur le plan p´ edagogique, ce projet a permis de consolider des comp´ etences fondamentales
+en d´ eveloppement web full-stack, en conception de bases de donn´ ees relationnelles, ainsi qu’en
+impl´ ementation de m´ ecanismes de s´ ecurit´ e applicative.
+11.2 Limites du syst` eme
+Malgr´ e les r´ esultats satisfaisants obtenus, plusieurs limites techniques et fonctionnelles ont ´ et´ e
+identifi´ ees, mettant en ´ evidence des axes d’am´ elioration importants.
+1. Absence de d´ eploiement en environnement de production :Actuellement, l’application
+est ex´ ecut´ ee dans un environnement local (XAMPP), ce qui limite son accessibilit´ e ` a un usage
+strictement acad´ emique. Cette contrainte empˆ eche ´ egalement d’´ evaluer la performance du syst` eme
+dans des conditions r´ eelles d’utilisation, notamment en termes de charge utilisateur et de disponi-
+bilit´ e.
+2. Syst` eme de notifications insuffisamment d´ evelopp´ e :L’application ne dispose pas en-
+core d’un m´ ecanisme avanc´ e de notifications. Les utilisateurs ne sont pas inform´ es en temps r´ eel des
+interactions importantes (nouveaux messages, r´ eponses aux annonces), ce qui limite l’interactivit´ e
+et la r´ eactivit´ e du syst` eme.
+3. Fonctionnalit´ es avanc´ ees non impl´ ement´ ees :Certaines fonctionnalit´ es susceptibles
+d’enrichir significativement l’exp´ erience utilisateur n’ont pas ´ et´ e int´ egr´ ees, telles que :
+•un moteur de recherche avanc´ e avec filtres multicrit` eres ;
+•un syst` eme de classement ou de recommandation des annonces ;
+•des outils de mod´ eration automatique du contenu.
+4. Scalabilit´ e limit´ ee :L’architecture actuelle, bien que fonctionnelle, reste adapt´ ee ` a un
+contexte de petite ou moyenne ´ echelle. Elle n’a pas ´ et´ e optimis´ ee pour supporter une mont´ ee en
+charge importante, notamment en cas d’augmentation significative du nombre d’utilisateurs ou de
+transactions.
+11.3 Perspectives d’´ evolution
+Dans une logique d’am´ elioration continue et d’´ evolution progressive du syst` eme, plusieurs perspec-
+tives techniques et fonctionnelles peuvent ˆ etre envisag´ ees.
+1. D´ eploiement sur infrastructure cloud :Le passage ` a un environnement de production
+constitue une ´ evolution prioritaire. Le d´ eploiement sur un serveur distant (h´ ebergement cloud ou
+23
+
+===== PAGE 31 =====
+
+ENSA Marketplace – Rapport Technique
+VPS) permettrait de rendre la plateforme accessible en permanence, tout en introduisant des con-
+traintes r´ eelles de performance, de s´ ecurit´ e et de maintenance. Cette ´ etape impliquerait ´ egalement
+l’optimisation des requˆ etes et la mise en place de m´ ecanismes de supervision.
+2. Int´ egration d’un syst` eme de paiement s´ ecuris´ e :L’ajout d’un module de paiement
+en ligne repr´ esenterait une ´ evolution majeure, transformant la plateforme en une v´ eritable solution
+transactionnelle. Cela n´ ecessiterait l’int´ egration de services tiers s´ ecuris´ es (API de paiement) ainsi
+que la mise en conformit´ e avec les standards de s´ ecurit´ e des transactions.
+3. D´ eveloppement d’une application mobile :Afin de r´ epondre aux usages actuels,
+fortement orient´ es vers le mobile, le d´ eveloppement d’une application Android ou hybride (Flutter,
+React Native) permettrait d’am´ eliorer consid´ erablement l’accessibilit´ e et l’exp´ erience utilisateur.
+Cette ´ evolution favoriserait ´ egalement une utilisation plus fr´ equente de la plateforme.
+4. Mise en place de notifications en temps r´ eel :L’int´ egration de technologies telles
+que WebSockets ou Firebase Cloud Messaging permettrait de fournir des notifications instantan´ ees
+aux utilisateurs. Cela renforcerait l’interactivit´ e de la plateforme et am´ eliorerait la r´ eactivit´ e des
+´ echanges.
+5. Am´ elioration de l’intelligence fonctionnelle :Des perspectives plus avanc´ ees incluent
+l’int´ egration de m´ ecanismes intelligents tels que :
+•recommandations personnalis´ ees d’annonces ;
+•analyse des comportements utilisateurs ;
+•d´ etection automatique de contenus inappropri´ es.
+11.4 Synth` ese critique
+De mani` ere globale, le projet atteint ses objectifs principaux tout en posant les bases d’un syst` eme
+´ evolutif et extensible. Il constitue une premi` ere version fonctionnelle d’une plateforme universitaire
+de mise en relation, mais demeure volontairement perfectible.
+L’analyse des r´ esultats et des limites met en ´ evidence une tension classique entre simplicit´ e
+d’impl´ ementation (adapt´ ee au contexte acad´ emique) et exigences d’un syst` eme de production. Les
+perspectives propos´ ees traduisent une vision d’´ evolution progressive vers une solution plus mature,
+robuste et scalable.
+Ainsi, ce projet s’inscrit pleinement dans une d´ emarche d’ing´ enierie logicielle it´ erative, o` u chaque
+version constitue une ´ etape vers un syst` eme plus complet et plus performant.
+24
+
+===== PAGE 32 =====
+
+ENSA Marketplace – Rapport Technique
+12 Conclusion
+Ce projet de fin d’ann´ ee portant sur la conception et le d´ eveloppement de l’application webMar-
+ketPlace ENSAs’inscrit dans une d´ emarche globale d’ing´ enierie logicielle visant ` a r´ epondre ` a un
+besoin r´ eel au sein de la communaut´ e ´ etudiante de l’´Ecole Nationale des Sciences Appliqu´ ees de
+Safi. L’objectif principal consistait ` a concevoir une plateforme num´ erique permettant de faciliter
+les ´ echanges de biens et de services entre ´ etudiants, tout en garantissant un environnement s´ ecuris´ e,
+structur´ e et ergonomique.
+Au terme de ce travail, l’application d´ evelopp´ ee constitue une solution fonctionnelle et coh´ erente,
+int´ egrant les principales fonctionnalit´ es attendues d’un syst` eme de type marketplace, notamment la
+gestion des utilisateurs, la publication et la consultation d’annonces, ainsi que la messagerie interne.
+L’ensemble de ces modules a ´ et´ e con¸ cu et impl´ ement´ e dans une architecture client–serveur claire,
+respectant les bonnes pratiques de s´ eparation des responsabilit´ es entre les diff´ erentes couches du
+syst` eme.
+Sur le plan technique, ce projet a permis la mise en œuvre concr` ete de plusieurs technolo-
+gies fondamentales du d´ eveloppement web moderne, notamment PHP, MySQL, HTML, CSS et
+JavaScript, ainsi que des outils compl´ ementaires facilitant le d´ eveloppement et l’optimisation de
+l’interface utilisateur. Cette combinaison technologique a permis d’assurer ` a la fois la robustesse
+du syst` eme, sa maintenabilit´ e, ainsi que son accessibilit´ e.
+D’un point de vue m´ ethodologique, ce projet a constitu´ e une exp´ erience compl` ete couvrant
+l’ensemble du cycle de d´ eveloppement logiciel : analyse des besoins, conception de l’architecture,
+mod´ elisation de la base de donn´ ees, impl´ ementation des fonctionnalit´ es, et r´ eflexion sur les aspects
+de s´ ecurit´ e. Cette d´ emarche a permis de renforcer des comp´ etences essentielles en ing´ enierie logi-
+cielle, notamment la capacit´ e ` a structurer un projet complexe, ` a prendre des d´ ecisions techniques
+justifi´ ees et ` a int´ egrer des contraintes r´ eelles de d´ eveloppement.
+Par ailleurs, une attention particuli` ere a ´ et´ e port´ ee aux aspects de s´ ecurit´ e, consid´ er´ es comme
+un ´ el´ ement central du syst` eme. L’impl´ ementation de m´ ecanismes tels que le hachage des mots de
+passe, la gestion s´ ecuris´ ee des sessions et la validation stricte des entr´ ees utilisateur t´ emoigne d’une
+volont´ e d’adopter une approche responsable du d´ eveloppement d’applications web, en conformit´ e
+avec les standards actuels de s´ ecurit´ e.
+Cependant, malgr´ e les r´ esultats satisfaisants obtenus, ce projet pr´ esente ´ egalement certaines
+limites inh´ erentes ` a son contexte acad´ emique. L’absence de d´ eploiement en environnement de pro-
+duction, ainsi que l’absence de certaines fonctionnalit´ es avanc´ ees, constitue des axes d’am´ elioration
+importants. Ces limitations ne remettent pas en cause la coh´ erence globale du syst` eme, mais
+ouvrent au contraire des perspectives d’´ evolution int´ eressantes.
+En effet, plusieurs pistes d’am´ elioration peuvent ˆ etre envisag´ ees afin de faire ´ evoluer cette
+premi` ere version vers une solution plus compl` ete et plus mature. Parmi celles-ci figurent notam-
+ment le d´ eploiement sur une infrastructure cloud, l’int´ egration de syst` emes de paiement en ligne, le
+25
+
+===== PAGE 33 =====
+
+ENSA Marketplace – Rapport Technique
+d´ eveloppement d’une application mobile, ainsi que la mise en place de notifications en temps r´ eel.
+Ces ´ evolutions permettraient d’accroˆ ıtre significativement la port´ ee et l’impact de la plateforme.
+En conclusion, ce projet repr´ esente bien plus qu’un simple exercice acad´ emique. Il constitue
+une v´ eritable exp´ erience d’apprentissage pratique, permettant de relier les connaissances th´ eoriques
+acquises au cours de la formation avec des probl´ ematiques concr` etes de d´ eveloppement logiciel. Il
+met en ´ evidence la capacit´ e ` a concevoir une solution compl` ete, ` a la fois fonctionnelle et ´ evolutive,
+tout en respectant les contraintes techniques et organisationnelles d’un projet d’ing´ enierie.
+Ainsi,MarketPlace ENSApeut ˆ etre consid´ er´ e comme une base solide pour de futurs travaux
+d’am´ elioration et d’extension, et comme une contribution pertinente ` a la digitalisation des interac-
+tions au sein de la communaut´ e ´ etudiante.
+13 Annexes
+13.1 Annexe A — Pages principales (rˆ ole)
+Fichier Rˆ ole
+pages/index.php Page d’accueil (landing).
+pages/Sign.php Inscription + envoi e-mail de v´ erification.
+pages/verify.php V´ erification du compte via token.
+pages/Login.php Connexion utilisateur.
+pages/DashBoard.php Liste des annonces + actions Call/Email/Chat.
+pages/CreatePost.php+
+pages/post.php
+Formulaire et traitement de publication d’annonce.
+chat/messenger.php Liste des conversations/contacts.
+chat/chat.php Interface de conversation (messagerie instantan´ ee).
+pages/Profile.php/
+pages/editProfile.php
+Consultation et ´ edition du profil utilisateur.
+pages/delete account.php Suppression du compte (cascade).
+pages/forgot password.php
+/ . . . /reset password.php
+Processus de r´ einitialisation du mot de passe.
+Table 3: Liste des pages principales et leur rˆ ole fonctionnel
+26
